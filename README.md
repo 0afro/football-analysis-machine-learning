@@ -10,8 +10,8 @@ Work in progress. Currently on Phase 1.
 
 | Phase | Topic | Status |
 |---|---|---|
-| 1 | Setup and object detection model | In progress |
-| 2 | Video handling and tracking | Not started |
+| 1 | Setup and object detection model | Done ✔ |
+| 2 | Video handling and tracking | In progress |
 | 3 | Drawing and saving results | Not started |
 | 4 | Team colours with K-means | Not started |
 | 5 | Ball possession | Not started |
