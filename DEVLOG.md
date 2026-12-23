@@ -56,9 +56,36 @@
 
 **Keywords:** class, confidence, tensor, pretrained, fine-tuning, epoch, batch, `data.yaml`
 
-**Next:** Phase 2, video and tracking. Switch `yolo_inference.py` to the trained `models/best.pt`.
 
-## Phase 2
+
+## Phase 2, Sprint 1
+
+**Video position reached:** 0:46:40
+
+**What I built**
+- Switched `yolo_inference.py` to the trained `models/best.pt`.
+- A `video_utils` package with `read_video` and `save_video`, plus a `main.py` that reads the clip and writes it back out with OpenCV.
+
+**Problems and fixes**
+- **`save_video` never ran:** I wrote `save_video = (...)`, which stored a tuple in a variable and didn't call the function. Fix: `save_video(video_frames, path)`.
+- **Output folder didn't exist:** OpenCV won't create it and fails quietly. Fix: I created `output_videos/` by hand on my PC. Colab needs `!mkdir -p output_videos` before the run, because `.gitignore` keeps the folder out of the repo.
+- **Memory:** The clip is 750 frames at 1080 by 1920, which is about 4.7 GB in RAM, close to the limit on my 8 GB PC. Fix: test with a `max_frames` limit and run full jobs in Colab.
+
+**What I learned**
+- A fourcc is a four-character code naming the video codec. It has to match the file extension (`XVID` with `.avi`, `mp4v` with `.mp4`).
+- `VideoWriter` needs the frame size as `(width, height)`, but `frame.shape` gives height first.
+- `__init__.py` marks a folder as a Python package so I can import from it. It can be empty and has two underscores each side.
+- Reading a whole video into a list is simple but memory-heavy, which is why I used a frame limit for testing.
+
+**Keywords:** fourcc, codec, `VideoWriter`, frame, package, `__init__.py`, frame rate
+
+**Ideas for Phase 8 (my own changes)**
+- Track a player's pressing runs: define pressing by distance to the ball carrier and closing speed, then test the rule against presses I've noted by hand.
+- If the camera shows enough of it, measure how the back line's shape changes when one defender steps out to press.
+
+**Next:** Phase 2, Sprint 2: object tracking, the minimum confidence setting and false detections (video 0:47:48 to 0:58:57).
+
+## Phase 2, Sprint 2
 - Video position reached:
 - What I built:
 - What broke and how I fixed it:
